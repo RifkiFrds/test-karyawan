@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Data Pribadi</title>
+    
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Aplikasi Data Pribadi - Kelola informasi karyawan secara digital dan efisien dengan antarmuka modern.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Custom Style Sheet with Cache Buster -->
+    <link rel="stylesheet" href="css/style.css?v=1.2">
+</head>
+<body>
+
+    <!-- Main Container -->
+    <div class="app-container py-4">
+        <div class="container" style="max-width: 1000px;">
+            
+            <!-- Notification Toast Container -->
+            <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3">
+                <div id="app-toast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body" id="toast-body-text">
+                            Pesan notifikasi di sini.
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View 1: Monitoring Dashboard (Grid & Search) -->
+            <section id="monitoring-view" class="app-card card-view active-view">
+                
+                <!-- Title Header inside Card -->
+                <div class="logo-title-container d-flex align-items-center gap-2 mb-4">
+                    <div class="logo-icon-custom">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <h2 class="logo-text-custom mb-0">Aplikasi Data Pribadi</h2>
+                </div>
+
+                <!-- Search Panel (Peach-colored Card) -->
+                <div class="search-panel-custom p-4 mb-3">
+                    <div class="mb-3 row align-items-center">
+                        <label for="search-nik" class="col-sm-2 col-form-label search-label-custom">NIK</label>
+                        <div class="col-sm-10">
+                            <input type="text" id="search-nik" class="form-control search-input-field">
+                        </div>
+                    </div>
+                    <div class="mb-0 row align-items-center">
+                        <label for="search-nama" class="col-sm-2 col-form-label search-label-custom">Nama</label>
+                        <div class="col-sm-10">
+                            <input type="text" id="search-nama" class="form-control search-input-field">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Add Actions -->
+                <div class="d-flex justify-content-end gap-2 mb-4">
+                    <button class="btn btn-blue-custom px-4" type="button" id="btn-search">Search</button>
+                    <button class="btn btn-blue-custom px-4" type="button" id="btn-add">Add</button>
+                </div>
+
+                <!-- Data Table Panel -->
+                <div class="table-responsive-custom">
+                    <table class="table table-bordered custom-table" id="data-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" style="width: 50px;" class="text-center">No</th>
+                                <th scope="col">NIK</th>
+                                <th scope="col">Nama Lengkap</th>
+                                <th scope="col" style="width: 70px;" class="text-center">Umur</th>
+                                <th scope="col">Tanggal Lahir</th>
+                                <th scope="col">Jenis Kelamin</th>
+                                <th scope="col">Alamat</th>
+                                <th scope="col">Negara</th>
+                                <th scope="col" style="width: 180px;" class="text-center">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table-body">
+                            <!-- Data rows will be injected by jQuery -->
+                            <tr>
+                                <td colspan="9" class="text-center py-4">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 text-muted small mb-0">Memuat data pribadi...</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer -->
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div class="text-muted small" id="data-count-summary">
+                        Menampilkan 0 data
+                    </div>
+                </div>
+            </section>
+
+            <!-- View 2: Form Panel (Add, Edit, Detail) -->
+            <section id="form-view" class="app-card card-view d-none">
+                
+                <!-- Title Header inside Card -->
+                <div class="logo-title-container d-flex align-items-center gap-2 mb-4">
+                    <div class="logo-icon-custom">
+                        <i class="fa-solid fa-address-card"></i>
+                    </div>
+                    <h2 class="logo-text-custom mb-0">Aplikasi Data Pribadi</h2>
+                </div>
+
+                <!-- Subtitle / Section title -->
+                <h3 class="form-section-title mb-4" id="form-title">Tambah Data Baru</h3>
+
+                <form id="data-form" novalidate>
+                    <!-- NIK Input -->
+                    <div class="form-group-custom-vertical mb-3">
+                        <label for="input-nik" class="form-label-custom-vertical">NIK</label>
+                        <input type="text" id="input-nik" name="nik" class="form-control input-custom-vertical" required>
+                        <div class="invalid-feedback-custom" id="error-nik">NIK wajib diisi dengan format angka.</div>
+                    </div>
+
+                    <!-- Nama Lengkap Input -->
+                    <div class="form-group-custom-vertical mb-3">
+                        <label for="input-nama" class="form-label-custom-vertical">Nama Lengkap</label>
+                        <input type="text" id="input-nama" name="namaLengkap" class="form-control input-custom-vertical" required>
+                        <div class="invalid-feedback-custom" id="error-nama">Nama Lengkap wajib diisi.</div>
+                    </div>
+
+                    <!-- Jenis Kelamin Radio Buttons -->
+                    <div class="form-group-custom-vertical mb-3">
+                        <label class="form-label-custom-vertical d-block mb-2">Jenis Kelamin</label>
+                        <div class="d-flex gap-4">
+                            <div class="form-check form-check-custom">
+                                <input class="form-check-input" type="radio" name="jenisKelamin" id="gender-male" value="Laki-laki" checked>
+                                <label class="form-check-label" for="gender-male">Laki-laki</label>
+                            </div>
+                            <div class="form-check form-check-custom">
+                                <input class="form-check-input" type="radio" name="jenisKelamin" id="gender-female" value="Perempuan">
+                                <label class="form-check-label" for="gender-female">Perempuan</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tanggal Lahir Input -->
+                    <div class="form-group-custom-vertical mb-3">
+                        <label for="input-tanggal-lahir" class="form-label-custom-vertical">Tanggal Lahir</label>
+                        <input type="date" id="input-tanggal-lahir" name="tanggalLahir" class="form-control input-custom-vertical">
+                    </div>
+
+                    <!-- Alamat Textarea -->
+                    <div class="form-group-custom-vertical mb-3">
+                        <label for="input-alamat" class="form-label-custom-vertical">Alamat</label>
+                        <textarea id="input-alamat" name="alamat" rows="4" class="form-control input-custom-vertical"></textarea>
+                    </div>
+
+                    <!-- Negara Dropdown -->
+                    <div class="form-group-custom-vertical mb-4">
+                        <label for="input-negara" class="form-label-custom-vertical">Negara</label>
+                        <select id="input-negara" name="negara" class="form-select input-custom-vertical">
+                            <option value="" disabled selected>Pilih Negara</option>
+                            <option value="Indonesia">Indonesia</option>
+                            <option value="Malaysia">Malaysia</option>
+                            <option value="Singapura">Singapura</option>
+                            <option value="Thailand">Thailand</option>
+                            <option value="Filipina">Filipina</option>
+                            <option value="Vietnam">Vietnam</option>
+                            <option value="Brunei Darussalam">Brunei Darussalam</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="Portugal">Portugal</option>
+                            <option value="Rusia">Rusia</option>
+                        </select>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions-wrapper-vertical d-flex gap-2">
+                        <button type="submit" id="btn-submit" class="btn btn-blue-custom px-4">Simpan</button>
+                        <button type="button" id="btn-cancel" class="btn btn-grey-custom px-4">Kembali</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div class="modal fade" id="delete-modal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+            <div class="modal-content delete-modal-content">
+                <div class="modal-body p-4">
+                    <p class="mb-4 text-dark fs-6" id="delete-modal-text">Anda yakin menghapus data Lionel Messi?</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-blue-custom px-4" id="btn-delete-confirm">OK</button>
+                        <button type="button" class="btn btn-grey-custom px-4" id="btn-delete-cancel" data-bs-dismiss="modal">Batal</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3 Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery 3.7.1 -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    
+    <!-- Custom Application Modules with Cache Buster -->
+    <script src="js/api.js?v=1.3"></script>
+    <script src="js/validation.js?v=1.3"></script>
+    <script src="js/ui.js?v=1.3"></script>
+    <script src="js/main.js?v=1.3"></script>
+</body>
+</html>
