@@ -1,0 +1,276 @@
+/* 
+================================================================
+APLIKASI DATA PRIBADI - CUSTOM STYLING (LIGHT SYSTEM - AS PER DESIGN MOCKUP)
+================================================================
+*/
+
+/* Core Theme Tokens */
+:root {
+    --bg-page: #f5f6f8;
+    --card-bg: #ffffff;
+    --card-border: #cccccc;
+    
+    --search-bg: #fdf0e6;       /* Light peach/orange background */
+    --search-border: #f5cbae;   /* Peach border */
+    
+    --blue-btn-bg: #3b62b0;     /* Mockup dark-blue color */
+    --blue-btn-hover: #2e4f91;
+    --grey-btn-bg: #8c8c8c;     /* Mockup grey color */
+    --grey-btn-hover: #757575;
+
+    --table-header-bg: #a6bada;  /* Mockup light steel-blue header */
+    --table-header-border: #8e9ebb;
+    --table-body-border: #d0d0d0;
+
+    --text-dark: #000000;
+    --text-muted: #555555;
+    
+    --action-orange: #d97706;   /* Orange/brown link color */
+    --action-red: #dc2626;      /* Red link color */
+
+    --font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Global Styles */
+body {
+    background-color: var(--bg-page) !important;
+    color: var(--text-dark) !important;
+    font-family: var(--font-family);
+    min-height: 100vh;
+    padding-top: 20px;
+}
+
+/* Glassmorphism Card View Layout */
+.app-card {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--card-border) !important;
+    color: var(--text-dark) !important;
+    border-radius: 6px;
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    margin-bottom: 30px;
+}
+
+/* Custom view transition animation classes */
+.card-view {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+.card-view.active-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Logo Title inside the card */
+.logo-title-container {
+    user-select: none;
+}
+.logo-icon-custom {
+    font-size: 32px;
+    color: #4b5563;
+}
+.logo-text-custom {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-dark);
+    letter-spacing: -0.5px;
+}
+
+/* Search Panel Custom Style (Peach Box) */
+.search-panel-custom {
+    background-color: var(--search-bg) !important;
+    border: 1px solid var(--search-border) !important;
+    border-radius: 4px;
+}
+.search-label-custom {
+    font-weight: 600;
+    color: var(--text-dark) !important;
+    font-size: 0.95rem;
+}
+.search-input-field {
+    background-color: #ffffff !important;
+    border: 1px solid #a6a6a6 !important;
+    color: var(--text-dark) !important;
+    border-radius: 2px !important;
+    height: 36px;
+}
+.search-input-field:focus {
+    border-color: var(--blue-btn-bg) !important;
+    box-shadow: 0 0 5px rgba(59, 98, 176, 0.3) !important;
+}
+
+/* Custom Buttons (Blue and Grey) */
+.btn-blue-custom {
+    background-color: var(--blue-btn-bg) !important;
+    color: black !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-weight: 500;
+    padding: 8px 24px;
+    transition: background-color 0.2s ease;
+}
+.btn-blue-custom:hover {
+    background-color: var(--blue-btn-hover) !important;
+}
+
+.btn-grey-custom {
+    background-color: var(--grey-btn-bg) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-weight: 500;
+    padding: 8px 24px;
+    transition: background-color 0.2s ease;
+}
+.btn-grey-custom:hover {
+    background-color: var(--grey-btn-hover) !important;
+}
+
+.btn-danger-custom {
+    background-color: var(--action-red) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 4px !important;
+    font-weight: 500;
+    padding: 8px 24px;
+}
+
+/* Table Custom Styles */
+.table-responsive-custom {
+    overflow-x: auto;
+}
+.custom-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+.custom-table th {
+    background-color: var(--table-header-bg) !important;
+    color: var(--text-dark) !important;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border: 1px solid var(--table-header-border) !important;
+    text-align: left;
+    vertical-align: middle;
+}
+.custom-table td {
+    padding: 10px 12px;
+    background-color: #ffffff !important;
+    color: var(--text-dark) !important;
+    border: 1px solid var(--table-body-border) !important;
+    font-size: 0.92rem;
+    vertical-align: middle;
+}
+.custom-table tbody tr:hover td {
+    background-color: #f9fafb !important;
+}
+
+/* Link Actions (Action Column) */
+.action-link {
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: opacity 0.2s ease;
+}
+.action-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+.action-link-detail {
+    color: var(--action-orange) !important;
+}
+.action-link-edit {
+    color: var(--action-orange) !important;
+}
+.action-link-delete {
+    color: var(--action-red) !important;
+}
+
+/* Form Styles */
+.form-section-title {
+    font-weight: 700;
+    color: var(--text-dark) !important;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 8px;
+}
+.form-label-custom-vertical {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--text-dark) !important;
+    margin-bottom: 6px;
+}
+.input-custom-vertical {
+    background-color: #ffffff !important;
+    border: 1px solid #cccccc !important;
+    color: var(--text-dark) !important;
+    border-radius: 4px !important;
+    padding: 8px 12px !important;
+    font-size: 0.95rem;
+}
+.input-custom-vertical:focus {
+    border-color: var(--blue-btn-bg) !important;
+    box-shadow: 0 0 5px rgba(59, 98, 176, 0.3) !important;
+}
+.input-custom-vertical:disabled, .input-custom-vertical[readonly] {
+    background-color: #f3f4f6 !important;
+    color: #4b5563 !important;
+    border-color: #d1d5db !important;
+    cursor: not-allowed;
+}
+
+/* Radio button styles */
+.form-check-custom {
+    display: flex;
+    align-items: center;
+}
+.form-check-custom .form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    border: 1.5px solid #777;
+    cursor: pointer;
+}
+.form-check-custom .form-check-input:checked {
+    background-color: var(--blue-btn-bg);
+    border-color: var(--blue-btn-bg);
+}
+.form-check-custom .form-check-label {
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Validation feeds */
+.invalid-feedback-custom {
+    display: none;
+    color: var(--action-red);
+    font-size: 0.8rem;
+    margin-top: 4px;
+    font-weight: 500;
+}
+.is-invalid-custom {
+    border-color: var(--action-red) !important;
+    box-shadow: 0 0 5px rgba(220, 38, 38, 0.3) !important;
+}
+
+/* Delete Modal Styling */
+.delete-modal-content {
+    background-color: #ffffff !important;
+    border: 1px solid #999999 !important;
+    border-radius: 4px !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3) !important;
+}
+
+/* Toast custom overlay */
+#app-toast {
+    background-color: #ffffff;
+    border: 1px solid #cccccc;
+    color: #000000;
+}
+.toast-success {
+    border-left: 5px solid #10b981 !important;
+}
+.toast-danger {
+    border-left: 5px solid var(--action-red) !important;
+}
