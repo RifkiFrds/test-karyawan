@@ -133,7 +133,7 @@ http://localhost:8080/index.html
 ### Clone Repository
 
 ```bash
-git clone https://github.com/username/employee-data-management.git
+git clone https://github.com/RifkiFrds/test-karyawan.git
 ```
 
 ### Run Database
